@@ -39,6 +39,16 @@ WATCHED_FACTS = [
     (ADMISSION, "₹23.88 lakh", "CS & AI costs ₹23.88 lakh in total"),
     (ADMISSION, "upto 100% scholarship", "Scholarships go up to 100%"),
     (ADMISSION, "certificate-based program", "SST itself gives a certificate, not a degree"),
+    # Facts on the NSET guide and fees pages
+    (ADMISSION, "₹24.88 lakh", "AI & Business costs ₹24.88 lakh in total"),
+    (ADMISSION, "Security Deposit: ₹25,000", "₹25,000 refundable security deposit"),
+    (ADMISSION, "Triple (₹1.36L), Double (₹1.69L), Large Double (₹1.95L)", "Room prices"),
+    (ADMISSION, "Optional Bus Fee: ₹15,000 per semester", "Bus costs ₹15,000 a semester"),
+    (ADMISSION, "₹3.86 lakh", "IIT Madras parallel degree is about ₹3.86 lakh"),
+    (ADMISSION, "₹4.6 lakh", "BITS parallel degree is about ₹4.6 lakh"),
+    (ADMISSION, "Born on or after July 1, 2007", "Eligibility: born on or after 1 July 2007"),
+    (FAQ, "below ₹5 LPA", "Need-based scholarships need a family income under ₹5 lakh a year"),
+    (FAQ, "₹200", "Rescheduling the NSET costs ₹200"),
 ]
 
 MONTHS = {m: i for i, m in enumerate(
