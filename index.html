@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Kalam:wght@400;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=6">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -160,7 +160,15 @@
       <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
     </div>
     <p class="status" role="status" aria-live="polite"></p>
-    <p class="fine">You'll get one email with the code. Reply to it with any question about SST. I get a small referral reward from Scaler if you use it.</p>
+    <div class="reveal" id="code-reveal" hidden>
+      <p class="reveal-label">Your referral code</p>
+      <div class="reveal-row">
+        <span class="code-wrap"><output class="reveal-code" id="code-value" aria-live="polite"></output><svg viewBox="0 0 220 102" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M34 20 C 84 3, 184 6, 205 38 C 221 68, 156 98, 96 95 C 36 92, 6 70, 13 44 C 19 24, 47 13, 74 11"/></svg></span>
+        <button type="button" class="copy" id="copy-code">Copy code</button>
+      </div>
+      <p class="reveal-note" id="reveal-note"></p>
+    </div>
+    <p class="fine">Your code shows up right here, and I'll email it to you too. Reply to the email with any question about SST. I get a small referral reward from Scaler if you use it.</p>
   </form>
 
   <p class="connect">
@@ -178,7 +186,7 @@
     <li>
       <span class="step-num" aria-hidden="true">1<svg viewBox="0 0 60 60"><path d="M31 6 C 47 5, 57 19, 54 33 C 51 48, 37 56, 24 53 C 11 49, 4 36, 8 24 C 11 14, 20 8, 29 7"/></svg></span>
       <h3>Get the code</h3>
-      <p>Enter your email above. My code lands in your inbox within a minute or two.</p>
+      <p>Enter your email above. The code shows up right away, and a copy lands in your inbox.</p>
     </li>
     <li>
       <span class="step-num" aria-hidden="true">2<svg viewBox="0 0 60 60"><path d="M29 5 C 45 4, 56 16, 55 31 C 54 47, 40 57, 26 54 C 12 51, 4 39, 7 25 C 9 14, 19 7, 31 6"/></svg></span>
@@ -295,6 +303,42 @@
     status.textContent = text;
   }
 
+  var reveal = document.getElementById("code-reveal");
+  var codeValue = document.getElementById("code-value");
+  var revealNote = document.getElementById("reveal-note");
+  var copyButton = document.getElementById("copy-code");
+
+  function showCode(code, kind) {
+    say("", "");
+    codeValue.textContent = code;
+    revealNote.textContent =
+      kind === "emailed" ? "I've emailed it to you as well. Enter it when you pay the NSET application fee."
+      : kind === "repeat" ? "You've asked before, so it's in your earlier email too. Enter it when you pay the NSET application fee."
+      : "Note it down: I couldn't email it right now. Enter it when you pay the NSET application fee.";
+    reveal.hidden = false;
+  }
+
+  copyButton.addEventListener("click", function () {
+    var code = codeValue.textContent;
+    function copied() {
+      copyButton.textContent = "Copied";
+      setTimeout(function () { copyButton.textContent = "Copy code"; }, 2000);
+    }
+    function selectIt() {
+      var range = document.createRange();
+      range.selectNodeContents(codeValue);
+      var selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      try { if (document.execCommand("copy")) copied(); } catch (error) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(copied, selectIt);
+    } else {
+      selectIt();
+    }
+  });
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     var email = input.value.trim();
@@ -316,11 +360,10 @@
     })
       .then(function (response) { return response.json(); })
       .then(function (data) {
-        if (data.ok && data.repeat) {
-          say("ok", "Already sent to this email. Check your inbox and spam folder, or message me on LinkedIn.");
+        if (data.ok && data.code) {
+          showCode(data.code, data.repeat ? "repeat" : data.emailed ? "emailed" : "shown");
         } else if (data.ok) {
           say("ok", "Sent. Check your inbox, and the Promotions tab if it isn't there.");
-          form.classList.add("sent");
         } else if (data.error === "invalid_email") {
           say("error", "That email doesn't look right. Check it for typos.");
         } else {

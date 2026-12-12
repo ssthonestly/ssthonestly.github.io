@@ -399,3 +399,21 @@ caption { text-align: left; margin-bottom: 6px; font-size: 14px; color: var(--mu
 th, td { padding: 10px 14px; text-align: left; white-space: nowrap; border-bottom: 1px solid rgba(35, 64, 200, 0.14); }
 thead th { font-size: 14px; font-weight: 700; color: var(--muted); }
 tfoot td { font-weight: 750; border-bottom: 0; }
+
+/* The code, shown after someone enters their email */
+.reveal { margin-top: 14px; padding: 14px 16px 12px; background: var(--paper); border: 2px dashed var(--ink); border-radius: 12px; }
+.reveal-label { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.reveal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; padding: 12px 0 8px 6px; }
+.code-wrap { position: relative; display: inline-block; padding: 0 0.1em; }
+.reveal-code { font-family: var(--hand); font-weight: 700; font-size: 40px; line-height: 1.15; letter-spacing: 0.05em; color: var(--ink); }
+.code-wrap svg { position: absolute; left: -0.38em; top: -0.36em; width: calc(100% + 0.76em); height: 1.9em; overflow: visible; pointer-events: none; font-size: 40px; }
+.code-wrap svg path { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.7s ease-in-out 0.15s forwards; }
+.copy {
+  padding: 10px 14px; font: inherit; font-size: 15px; font-weight: 700;
+  color: var(--graphite); background: #ffffff; border: 1.5px solid var(--graphite); border-radius: 10px; cursor: pointer;
+}
+.copy:hover { background: var(--paper); }
+.reveal-note { margin: 8px 0 0; font-size: 14.5px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .code-wrap svg path { animation: none; stroke-dashoffset: 0; }
+}
