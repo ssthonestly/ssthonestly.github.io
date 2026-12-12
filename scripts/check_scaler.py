@@ -49,6 +49,8 @@ WATCHED_FACTS = [
     (ADMISSION, "Born on or after July 1, 2007", "Eligibility: born on or after 1 July 2007"),
     (FAQ, "below ₹5 LPA", "Need-based scholarships need a family income under ₹5 lakh a year"),
     (FAQ, "₹200", "Rescheduling the NSET costs ₹200"),
+    (ADMISSION, "video essay", "Registration includes a video essay"),
+    (FAQ, "typically released within 2 weeks", "NSET results usually come within 2 weeks"),
 ]
 
 MONTHS = {m: i for i, m in enumerate(

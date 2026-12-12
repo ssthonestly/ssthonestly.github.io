@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Kalam:wght@400;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=7">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -191,7 +191,7 @@
     <li>
       <span class="step-num" aria-hidden="true">2<svg viewBox="0 0 60 60"><path d="M29 5 C 45 4, 56 16, 55 31 C 54 47, 40 57, 26 54 C 12 51, 4 39, 7 25 C 9 14, 19 7, 31 6"/></svg></span>
       <h3>Apply and pay ₹500</h3>
-      <p>Start your application on the <a href="https://www.scaler.com/school-of-technology/admission/">official SST admission page</a> and enter the code when you pay the ₹1,000 application fee.</p>
+      <p>Start your application on the <a href="https://www.scaler.com/school-of-technology/admission/">official SST admission page</a> and enter the code when you pay the ₹1,000 application fee. Here's the <a href="nset/#register">step-by-step NSET registration guide</a>.</p>
     </li>
     <li>
       <span class="step-num" aria-hidden="true">3<svg viewBox="0 0 60 60"><path d="M30 7 C 46 6, 55 18, 53 32 C 51 46, 38 55, 25 52 C 13 49, 6 37, 9 25 C 12 15, 20 9, 32 8"/></svg></span>
@@ -387,88 +387,8 @@
       setTimeout(function () { input.focus({ preventScroll: true }); }, reduceMotion ? 0 : 450);
     });
   });
-
-  // Round dates come from rounds.json, which a daily GitHub Action keeps in
-  // step with SST's official admission page. The dates written into the
-  // HTML are only a fallback.
-  var title = document.getElementById("dates-countdown");
-  var list = document.getElementById("dates-line");
-  var note = document.getElementById("rounds-note");
-  var OFFICIAL = '<a href="https://www.scaler.com/school-of-technology/admission/">official admission page</a>';
-  var dayFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", day: "numeric", month: "short" });
-  var timeFmt = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit" });
-  var longFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", day: "numeric", month: "long", year: "numeric" });
-
-  function at(iso) { return new Date(iso.length === 10 ? iso + "T12:00:00+05:30" : iso); }
-
-  function headline(round) {
-    var days = Math.floor((at(round.applyBy) - new Date()) / 86400000);
-    var when = days >= 2 ? "closes in " + days + " days" : days === 1 ? "closes tomorrow" : "closes today";
-    return "The " + round.name + " round " + when;
-  }
-
-  function noRoundYet() {
-    title.textContent = "The next round's dates aren't out yet.";
-    list.hidden = true;
-    note.innerHTML = "Scaler posts them on the " + OFFICIAL + ". You can still get the code now, so it's ready when applications open.";
-  }
-
-  function item(date, label, isDeadline) {
-    var li = document.createElement("li");
-    var d = document.createElement("span");
-    var e = document.createElement("span");
-    d.className = "d";
-    e.className = "e";
-    if (isDeadline) {
-      li.className = "is-deadline";
-      var mark = document.createElement("mark");
-      mark.textContent = date;
-      d.appendChild(mark);
-    } else {
-      d.textContent = date;
-    }
-    e.textContent = label;
-    li.appendChild(d);
-    li.appendChild(e);
-    return li;
-  }
-
-  function render(data) {
-    var now = new Date();
-    if (data.checked) document.getElementById("checked-date").textContent = longFmt.format(at(data.checked));
-    var upcoming = (data.rounds || [])
-      .filter(function (r) { return at(r.applyBy) > now; })
-      .sort(function (a, b) { return at(a.applyBy) - at(b.applyBy); });
-    if (!upcoming.length) return noRoundYet();
-
-    var next = upcoming[0];
-    var items = [item(dayFmt.format(at(next.applyBy)) + ", " + timeFmt.format(at(next.applyBy)), "Applications close", true)];
-    if (next.nset) items.push(item(dayFmt.format(at(next.nset)), "NSET"));
-    if (next.result) items.push(item(dayFmt.format(at(next.result)), "NSET result"));
-    if (next.interviewsFrom) items.push(item("From " + dayFmt.format(at(next.interviewsFrom)), "Interviews"));
-    if (next.finalOffer) items.push(item(dayFmt.format(at(next.finalOffer)), "Final offer"));
-    if (data.classesStart) items.push(item(data.classesStart, "Classes start"));
-
-    title.textContent = headline(next) + ".";
-    list.replaceChildren.apply(list, items);
-    list.style.setProperty("--rest", items.length - 1);
-    list.hidden = false;
-    var later = upcoming.slice(1).map(function (r) {
-      return r.name + " (apply by " + dayFmt.format(at(r.applyBy)) + ")";
-    });
-    note.innerHTML = (later.length ? "Later rounds: " + later.join(", ") + ". " : "More rounds may follow. ") +
-      "Dates go up on the " + OFFICIAL + ".";
-  }
-
-  fetch("rounds.json", { cache: "no-cache" })
-    .then(function (response) { return response.ok ? response.json() : Promise.reject(response.status); })
-    .then(render)
-    .catch(function () {
-      var fallback = { name: "January", applyBy: "2027-01-09T23:59:00+05:30" };
-      if (at(fallback.applyBy) > new Date()) title.textContent = headline(fallback) + ".";
-      else noRoundYet();
-    });
 })();
 </script>
+<script src="assets/rounds.js?v=1" defer></script>
 </body>
 </html>

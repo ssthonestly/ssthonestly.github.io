@@ -417,3 +417,8 @@ tfoot td { font-weight: 750; border-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   .code-wrap svg path { animation: none; stroke-dashoffset: 0; }
 }
+
+/* Timeline inside the narrower guide pages */
+.page .dates-line { padding-left: 0; }
+.page .dates-line li { margin-bottom: 0; }
+.page .dates-line .d { font-size: 21px; }
