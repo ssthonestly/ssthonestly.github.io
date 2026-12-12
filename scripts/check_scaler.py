@@ -25,7 +25,7 @@ ROUNDS_FILE = ROOT / "rounds.json"
 ADMISSION = "https://www.scaler.com/school-of-technology/admission/"
 FAQ = "https://www.scaler.com/school-of-technology/faq/"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
-USER_AGENT = "Mozilla/5.0 (compatible; sst-honestly-date-check/1.0; +https://github.com/Talin12/sst-honestly)"
+USER_AGENT = "Mozilla/5.0 (compatible; sst-honestly-date-check/1.0; +https://github.com/ssthonestly/ssthonestly.github.io)"
 
 # (page, text that must appear, what the website says because of it)
 WATCHED_FACTS = [
