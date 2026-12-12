@@ -41,7 +41,7 @@ a:hover { color: var(--ink-deep); }
 /* Page frame */
 .top,
 .hero,
-.when,
+.section,
 .foot {
   width: min(1120px, 100% - 40px);
   margin-inline: auto;
@@ -214,10 +214,74 @@ h1 {
 .li svg { width: 20px; height: 20px; fill: #0a66c2; }
 .li:hover { color: var(--graphite); background: #ffffff; }
 
-/* Deadline and rules */
-.when { padding: 6px 0 8px; }
-.when p { margin: 0 0 6px; max-width: 46em; }
-.when p:first-child { font-weight: 650; }
+/* Sections below the hero */
+.section { padding: 44px 0; }
+.section h2 {
+  margin: 0 0 24px;
+  font-size: clamp(28px, 4.6vw, 44px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 72;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+.section h3 { margin: 0 0 4px; font-size: 19px; line-height: 1.3; font-weight: 750; }
+.src { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+
+/* How it works: a real sequence, so the numbers are circled like question numbers */
+.step-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
+.step-list li { position: relative; padding-left: 66px; max-width: 34em; }
+.step-list p { margin: 0; color: var(--muted); }
+.step-num {
+  position: absolute; left: 0; top: -6px;
+  width: 50px; height: 50px;
+  display: grid; place-items: center;
+  font-family: var(--hand); font-weight: 700; font-size: 28px; color: var(--ink);
+}
+.step-num svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.step-num svg path { fill: none; stroke: var(--red); stroke-width: 2.6; stroke-linecap: round; }
+
+/* Timeline: vertical on phones, a drawn line across on wide screens */
+.dates-line { position: relative; list-style: none; margin: 0; padding: 0; display: grid; }
+.dates-line::before {
+  content: ""; position: absolute; left: 8px; top: 12px; bottom: 30px; width: 3px;
+  background: var(--ink); border-radius: 2px;
+}
+.dates-line li { position: relative; padding: 0 0 18px 36px; }
+.dates-line li::before {
+  content: ""; position: absolute; left: 1px; top: 7px;
+  width: 17px; height: 17px; border-radius: 50%;
+  background: var(--paper); border: 3px solid var(--ink); box-sizing: border-box;
+}
+.dates-line .is-deadline::before { background: var(--red); border-color: var(--red); }
+.dates-line .d { display: block; font-family: var(--hand); font-weight: 700; font-size: 24px; line-height: 1.25; color: var(--ink); }
+.dates-line .e { display: block; font-size: 15.5px; color: var(--muted); }
+
+/* Facts written on ruled lines */
+.fact-list { margin: 0; max-width: 880px; }
+.fact-list > div { display: grid; gap: 2px 28px; padding: 14px 0; border-bottom: 1.5px solid rgba(35, 64, 200, 0.24); }
+.fact-list > div:first-child { border-top: 1.5px solid rgba(35, 64, 200, 0.24); }
+.fact-list dt { font-weight: 750; }
+.fact-list dd { margin: 0; color: var(--muted); max-width: 40em; }
+
+/* Questions about the code */
+.qa-list { display: grid; gap: 24px 56px; max-width: 1000px; }
+.qa-item p { margin: 0; color: var(--muted); max-width: 36em; }
+.qa-item .q { margin-right: 8px; font-family: var(--hand); font-weight: 700; color: var(--red); }
+
+/* Closing call to action */
+.end { padding-bottom: 32px; }
+.end p { margin: 0 0 18px; max-width: 34em; font-size: 18px; color: var(--muted); }
+.end .end-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; max-width: none; }
+.btn-ink {
+  display: inline-flex; align-items: center;
+  padding: 13px 18px; font-weight: 750; color: #ffffff; text-decoration: none;
+  background: var(--ink); border-radius: 10px;
+}
+.btn-ink:hover { color: #ffffff; background: var(--ink-deep); }
+.ask { scroll-margin-top: 24px; }
+
 mark {
   color: inherit;
   background: linear-gradient(100deg, transparent 0.2em, var(--highlight) 0.2em, var(--highlight) calc(100% - 0.2em), transparent calc(100% - 0.2em));
@@ -248,6 +312,20 @@ mark {
     padding-top: 56px;
   }
   .sum { align-self: center; justify-self: start; margin-top: 0; padding-left: 0.3em; font-size: clamp(78px, 8.2vw, 112px); }
+}
+
+@media (min-width: 700px) {
+  .fact-list > div { grid-template-columns: 200px 1fr; }
+}
+
+@media (min-width: 900px) {
+  .section { padding: 52px 0; }
+  .step-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .qa-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dates-line { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .dates-line::before { left: 0; right: 4%; top: 7px; bottom: auto; width: auto; height: 3px; }
+  .dates-line li { padding: 36px 14px 0 0; }
+  .dates-line li::before { left: 0; top: 0; }
 }
 
 @media (min-width: 940px) and (max-width: 1199px) {
