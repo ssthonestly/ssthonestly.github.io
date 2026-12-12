@@ -1,0 +1,15 @@
+{
+  "checked": "2026-12-12",
+  "source": "https://www.scaler.com/school-of-technology/admission/",
+  "classesStart": "August 2027",
+  "rounds": [
+    {
+      "name": "January",
+      "applyBy": "2027-01-09T23:59:00+05:30",
+      "nset": "2027-01-10",
+      "result": "2027-01-12",
+      "interviewsFrom": "2027-01-13",
+      "finalOffer": "2027-01-16"
+    }
+  ]
+}
